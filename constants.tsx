@@ -13,47 +13,16 @@ export const INITIAL_PRODUCTS: Product[] = [
   { id: 'p9', sku: 'MEZBAN-500', name: '🍖 মেজবানি মাংসের মসলা (Mezban Masala) - 500g', price: 1480 },
 ];
 
-export const INITIAL_MODERATORS: User[] = [
-  { id: 'm1', name: 'Rahim Ahmed', email: 'rahim@test.com', role: UserRole.MODERATOR },
-  { id: 'm2', name: 'Sumit Das', email: 'sumit@test.com', role: UserRole.MODERATOR },
-];
+export const INITIAL_MODERATORS: User[] = [];
 
 export const ADMIN_USER: User = {
-  id: 'a1',
-  name: 'System Admin',
-  email: 'admin@test.com',
+  id: 'admin-root',
+  name: 'Baburchi Admin',
+  email: 'baburchiadmin01@gmail.com',
   role: UserRole.ADMIN,
 };
 
-export const MOCK_ORDERS: Order[] = [
-  {
-    id: 'ORD-1021',
-    moderatorId: 'm1',
-    customerName: 'Karim Ullah',
-    customerPhone: '01712345678',
-    customerAddress: 'Mirpur, Dhaka',
-    status: OrderStatus.PENDING,
-    totalAmount: 1200,
-    createdAt: new Date().toISOString(),
-    items: [
-      { id: 'oi1', productId: 'p1', quantity: 1, price: 550 },
-      { id: 'oi2', productId: 'p3', quantity: 1, price: 650 },
-    ]
-  },
-  {
-    id: 'ORD-1022',
-    moderatorId: 'm2',
-    customerName: 'Jannat Begum',
-    customerPhone: '01987654321',
-    customerAddress: 'Uttara, Dhaka',
-    status: OrderStatus.CONFIRMED,
-    totalAmount: 1424,
-    createdAt: new Date(Date.now() - 86400000).toISOString(),
-    items: [
-      { id: 'oi3', productId: 'p4', quantity: 1, price: 1424 },
-    ]
-  }
-];
+export const MOCK_ORDERS: Order[] = [];
 
 export const STATUS_COLORS = {
   [OrderStatus.PENDING]: 'bg-yellow-100 text-yellow-800',

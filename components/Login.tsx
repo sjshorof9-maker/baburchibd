@@ -23,20 +23,24 @@ const Login: React.FC<LoginProps> = ({ onLogin, moderators, logoUrl }) => {
     // Simulate API delay
     setTimeout(() => {
       const allUsers = [ADMIN_USER, ...moderators];
-      const user = allUsers.find(u => u.email === email);
+      const user = allUsers.find(u => u.email.toLowerCase() === email.toLowerCase());
 
-      if (user && password === 'password') {
-        onLogin(user);
+      if (user) {
+        // Admin specific password check
+        const isAdmin = user.email === 'baburchiadmin01@gmail.com';
+        const isCorrectPassword = isAdmin ? password === '09780978' : password === 'password';
+
+        if (isCorrectPassword) {
+          onLogin(user);
+        } else {
+          setError('Incorrect password. Please contact system owner.');
+          setIsLoading(false);
+        }
       } else {
-        setError('Invalid credentials. Hint: password is "password".');
+        setError('Unauthorized access. User identity not found.');
         setIsLoading(false);
       }
     }, 800);
-  };
-
-  const quickLogin = (type: 'admin' | 'moderator') => {
-    setEmail(type === 'admin' ? ADMIN_USER.email : (moderators[0]?.email || 'rahim@wellhealth.com'));
-    setPassword('password');
   };
 
   return (
@@ -57,13 +61,13 @@ const Login: React.FC<LoginProps> = ({ onLogin, moderators, logoUrl }) => {
               )}
             </div>
             <h1 className="text-3xl font-black tracking-tighter">Baburchi</h1>
-            <p className="mt-2 text-slate-500 font-bold uppercase tracking-widest text-[10px]">Portal Access Control</p>
+            <p className="mt-2 text-slate-500 font-bold uppercase tracking-widest text-[10px]">Secure Portal Access</p>
           </div>
 
           <form onSubmit={handleLogin} className="p-10 space-y-6">
             <div className="space-y-4">
               <div className="space-y-2">
-                <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">Email Address</label>
+                <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">Identity Email</label>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">📧</span>
                   <input
@@ -72,12 +76,12 @@ const Login: React.FC<LoginProps> = ({ onLogin, moderators, logoUrl }) => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full pl-11 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-orange-500 outline-none transition-all text-sm font-bold text-slate-700"
-                    placeholder="admin@baburchi.com"
+                    placeholder="Enter your email"
                   />
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">Secure Password</label>
+                <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">Access Token</label>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">🔒</span>
                   <input
@@ -103,30 +107,13 @@ const Login: React.FC<LoginProps> = ({ onLogin, moderators, logoUrl }) => {
               disabled={isLoading}
               className="w-full bg-orange-600 hover:bg-orange-700 disabled:bg-slate-300 text-white font-black py-5 rounded-2xl transition-all shadow-xl shadow-orange-500/20 active:scale-[0.98] flex items-center justify-center gap-2 uppercase tracking-widest text-xs"
             >
-              {isLoading ? 'Authenticating...' : 'Log In to Dashboard'}
+              {isLoading ? 'Verifying...' : 'Authorize Session'}
             </button>
-
-            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100">
-              <button
-                type="button"
-                onClick={() => quickLogin('admin')}
-                className="px-4 py-3 text-[10px] font-black text-slate-600 border border-slate-200 rounded-xl hover:bg-slate-50 transition-all uppercase tracking-widest"
-              >
-                Admin
-              </button>
-              <button
-                type="button"
-                onClick={() => quickLogin('moderator')}
-                className="px-4 py-3 text-[10px] font-black text-slate-600 border border-slate-200 rounded-xl hover:bg-slate-50 transition-all uppercase tracking-widest"
-              >
-                Moderator
-              </button>
-            </div>
           </form>
 
           <div className="bg-slate-50 p-6 text-center border-t border-slate-100">
             <p className="text-[10px] text-slate-400 font-black uppercase tracking-widest">
-              © 2025 Baburchi Enterprise
+              © 2025 Baburchi Enterprise Security
             </p>
           </div>
         </div>
